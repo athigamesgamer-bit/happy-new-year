@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091f">
+  <title>Happy New Year 2027, Drishika</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@600;700;800&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- ORIGINAL-STYLE OPENING SCREEN -->
+  <div id="gradient" aria-hidden="true"></div>
+  <canvas id="c" aria-hidden="true"></canvas>
+
+  <div id="start-btn-container">
+    <button id="start-btn" type="button">
+      <span class="btn-text">Enter/something special for u</span>
+    </button>
+  </div>
+
+  <!-- PAGE 2: CELEBRATION -->
+  <main id="celebration-page" class="page" aria-hidden="true">
+    <div class="fireworks" aria-hidden="true"></div>
+
+    <header class="top-area">
+      <p class="top-msg"><span id="top-typing"></span></p>
+    </header>
+
+    <section class="celebrate-stage">
+      <p class="eyebrow">✨ A little surprise for you ✨</p>
+      <button class="neon-button" id="celebrate-btn" type="button">
+        Let's Celebrate Together
+      </button>
+    </section>
+  </main>
+
+  <!-- FIRST MESSAGE POPUP -->
+  <div class="modal-overlay" id="welcome-overlay" aria-hidden="true">
+    <section class="message-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <button class="modal-close" type="button" aria-label="Close" data-close="welcome-overlay">×</button>
+      <h2 class="modal-title" id="welcome-title">A Little New Year Message 🎁</h2>
+      <p class="modal-subtitle">Made especially for Drishika.</p>
+      <div class="modal-message" id="welcome-message">
+       Ee Puthiya varsham ninte life-il orupadu happiness-um, beautiful memories-um, unexpected surprises-um konduvaratte! ✨
+
+        Ninte manassilulla oro aagrahangalum sathyamaavatte, oro divasavum puthiya hopes-um smiles-um niranjathavatte.
+
+        Kazhinja varshathile sankadangal ellam marannu, ee varsham orupadu chirikkanum santhoshikkanum kazhiyatte!
+
+        Life-il ettavum beautiful moments iniyum varaan irikkunnathe ullu...
+
+        Happy New Year 2027! ❤️🎆
+      </div>
+      <div class="modal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="neon-button modal-action" id="continue-btn" type="button">
+        Continue ✨
+      </button>
+    </section>
+  </div>
+
+  <!-- PAGE 3: NEW YEAR SCREEN. ONLY THE FINAL MESSAGE BUTTON IS IN THE CENTRE. -->
+  <main id="newyear-page" class="page newyear-page" aria-hidden="true">
+    <div class="fireworks fireworks-final" aria-hidden="true"></div>
+
+    <header class="newyear-heading">
+      <div class="stars" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
+      <p class="script-greeting">🎉 Happy New Year Drishika! 🎆 Click Below 💖</p>
+      <h1>HAPPY NEW YEAR</h1>
+      <div class="year">2027</div>
+      <p class="newyear-subtitle">A New Year • A New Beginning • Endless Possibilities</p>
+      <div class="celebration-icons" aria-hidden="true">🎆 ✨ 🎊 ✨ 🎆</div>
+    </header>
+
+    <div class="final-button-wrap">
+      <button class="final-message-button" id="final-message-btn" type="button">
+        Final Message <span aria-hidden="true">❤️</span>
+      </button>
+    </div>
+
+    <p class="bottom-wish">May 2027 bring you happiness, laughter and beautiful memories. ✨</p>
+  </main>
+
+  <!-- FINAL MESSAGE POPUP -->
+  <div class="modal-overlay" id="final-overlay" aria-hidden="true">
+    <section class="message-modal final-modal" role="dialog" aria-modal="true" aria-labelledby="final-title">
+      <button class="modal-close" type="button" aria-label="Close" data-close="final-overlay">×</button>
+      <h2 class="modal-title" id="final-title">For You, Drishika ❤️</h2>
+      <p class="modal-subtitle">One last little message...</p>
+      <div class="modal-message final-copy">
+    Ee puthiya varshathil❤️
+    
+    Ninte oro divasavum santhosham kondu nirayatte, oro swapnangalum sathyamaavatte. Ninte chiriyil oru lokam muzhuvan marannu pokaan thonnunna athrayum manoharamaya nimishangal ee varsham ninakku sammanikkatte.
+
+    Varshangal maariyalum, kalam kadannu poyalum, nammalude ee beautiful memories orikkalum maayathirikkatte. Ee varshavum varunna oro varshavum orupadu snehamum santhoshavum niranjathavatte. 💗
+
+    Once again, Happy New Year! May this year be as beautiful as your heart. ✨🎆
+      </div>
+      <div class="modal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="neon-button modal-action" type="button" data-close="final-overlay">Close 💖</button>
+    </section>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="bg.js"></script>
+  <script>
+    // Keep the original-style animated gradient background.
+    (function () {
+      const colors = ["#05060a", "#0b0f1a", "#1a0b2e", "#0d0a1f", "#160b2b", "#1b1035", "#1f0a2b", "#120826"];
+      let a = 0, b = 1, step = 0;
+      function paint() {
+        step += 0.003;
+        if (step >= 1) {
+          step = 0;
+          a = b;
+          b = (b + 1 + Math.floor(Math.random() * (colors.length - 1))) % colors.length;
+        }
+        const blend = (from, to, t) => {
+          const x = from.match(/\w\w/g).map(v => parseInt(v, 16));
+          const y = to.match(/\w\w/g).map(v => parseInt(v, 16));
+          return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",")})`;
+        };
+        document.getElementById("gradient").style.background =
+          `linear-gradient(110deg, ${blend(colors[a], colors[b], step)}, #10091f)`;
+        requestAnimationFrame(paint);
+      }
+      paint();
+    })();
+
+    const startContainer = document.getElementById("start-btn-container");
+    const startButton = document.getElementById("start-btn");
+    const canvas = document.getElementById("c");
+    const celebrationPage = document.getElementById("celebration-page");
+    const newYearPage = document.getElementById("newyear-page");
+    const welcomeOverlay = document.getElementById("welcome-overlay");
+    const finalOverlay = document.getElementById("final-overlay");
+
+    // Show the original-style entrance button after the opening fireworks animation.
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        startContainer.classList.add("visible");
+      }, 5200);
+    });
+
+    startButton.addEventListener("click", () => {
+      startContainer.classList.remove("visible");
+      canvas.classList.add("fade-out");
+      setTimeout(() => {
+        canvas.style.display = "none";
+        celebrationPage.classList.add("active");
+        celebrationPage.setAttribute("aria-hidden", "false");
+        launchConfetti();
+        startTopTyping();
+      }, 650);
+    });
+
+    document.getElementById("celebrate-btn").addEventListener("click", () => {
+      openModal(welcomeOverlay);
+    });
+
+    document.getElementById("continue-btn").addEventListener("click", () => {
+      closeModal(welcomeOverlay);
+      celebrationPage.classList.remove("active");
+      celebrationPage.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        newYearPage.classList.add("active");
+        newYearPage.setAttribute("aria-hidden", "false");
+        startHearts();
+        launchConfetti();
+      }, 350);
+    });
+
+    document.getElementById("final-message-btn").addEventListener("click", () => {
+      openModal(finalOverlay);
+    });
+
+    function openModal(element) {
+      element.classList.add("visible");
+      element.setAttribute("aria-hidden", "false");
+      const message = element.querySelector(".modal-message");
+      message.classList.remove("typing");
+      void message.offsetWidth;
+      message.classList.add("typing");
+      element.querySelector(".modal-close").focus();
+    }
+
+    function closeModal(element) {
+      element.classList.remove("visible");
+      element.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        const element = document.getElementById(button.dataset.close);
+        if (element) closeModal(element);
+      });
+    });
+
+    document.querySelectorAll(".modal-overlay").forEach(overlay => {
+      overlay.addEventListener("click", event => {
+        if (event.target === overlay) closeModal(overlay);
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal-overlay.visible").forEach(closeModal);
+      }
+    });
+
+    function launchConfetti() {
+      if (typeof confetti !== "function") return;
+      confetti({
+        particleCount: 110,
+        spread: 100,
+        startVelocity: 35,
+        origin: { y: 0.25 }
+      });
+    }
+
+    function startTopTyping() {
+      const element = document.getElementById("top-typing");
+      const phrase = "🎉 Happy New Year Drishika! 🎆 Click Below 💖";
+      let i = 0;
+      function type() {
+        if (!element || i > phrase.length) return;
+        element.textContent = phrase.slice(0, i++);
+        setTimeout(type, 75);
+      }
+      type();
+    }
+
+    // Floating pink outline hearts, restored from the original project's effect.
+    let heartTimer = null;
+    function startHearts() {
+      if (heartTimer) return;
+      heartTimer = setInterval(() => {
+        if (!newYearPage.classList.contains("active")) return;
+        if (document.querySelectorAll(".floating-heart").length >= 9) return;
+        createHeart();
+      }, 950);
+    }
+
+    function createHeart() {
+      const size = 22 + Math.random() * 20;
+      const startX = Math.random() * Math.max(1, window.innerWidth - size);
+      const drift = (Math.random() - 0.5) * window.innerWidth * 0.35;
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = "♡";
+      heart.style.left = `${startX}px`;
+      heart.style.fontSize = `${size}px`;
+      heart.style.setProperty("--drift", `${drift}px`);
+      heart.style.animationDuration = `${10 + Math.random() * 5}s`;
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    }
+  </script>
+
+  <!-- Optional fireworks library for the celebration pages. -->
+  <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+  <script>
+    if (window.Fireworks) {
+      document.querySelectorAll(".fireworks").forEach(container => {
+        const show = new Fireworks.default(container, {
+          autoresize: true,
+          opacity: 0.42,
+          acceleration: 1.04,
+          friction: 0.97,
+          gravity: 1.45,
+          particles: 42,
+          trace: 3,
+          explosion: 5,
+          intensity: 18,
+          flickering: 45,
+          hue: { min: 280, max: 350 },
+          delay: { min: 300, max: 500 },
+          rocketsPoint: { min: 15, max: 85 },
+          mouse: { click: false, move: false, max: 1 }
+        });
+        show.start();
+      });
+    }
+  </script>
+</body>
+</html>

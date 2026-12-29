@@ -1,0 +1,425 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --night: #10091f;
+  --pink: #ff24c8;
+  --pink-light: #ff8cde;
+  --cyan: #00eaff;
+  --gold: #ffe28a;
+  --white: #fff9ff;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--night);
+  color: var(--white);
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+#gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(110deg, #080515, #1a0b2e);
+}
+
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transition: opacity .65s ease;
+}
+
+#c.fade-out {
+  opacity: 0;
+}
+
+#start-btn-container {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 18px 12vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility .7s ease;
+  pointer-events: none;
+}
+
+#start-btn-container.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#start-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 17px 30px;
+  color: white;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(10px, 2vw, 14px);
+  line-height: 1.7;
+  cursor: pointer;
+  background: linear-gradient(100deg, #8b00ff, #ff1ccf, #00d9ff);
+  box-shadow: 0 0 18px #bb28ff, 0 0 34px #00d9ff66;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#start-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 26px #e13bff, 0 0 45px #00d9ff99;
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page.active {
+  display: block;
+  animation: page-in .65s ease both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.top-area {
+  width: 100%;
+  padding: 50px 18px 0;
+  text-align: center;
+}
+
+.top-msg {
+  margin: 0;
+  color: #fff;
+  font-family: "Pacifico", cursive;
+  font-size: clamp(20px, 4vw, 32px);
+  text-shadow: 0 0 12px #ff61d7;
+}
+
+.celebrate-stage {
+  min-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 30px 18px 80px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #ffe7f7;
+  font-size: clamp(14px, 2.5vw, 19px);
+  letter-spacing: 1px;
+}
+
+.neon-button {
+  border: 2px solid #ff1ecb;
+  border-radius: 999px;
+  padding: 14px 28px;
+  color: #fff;
+  background: rgba(36, 4, 48, .72);
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(10px, 2vw, 15px);
+  line-height: 1.8;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ff00cf, inset 0 0 10px #ff00cf55;
+  text-shadow: 0 0 8px #fff;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.neon-button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 18px #ff00cf, 0 0 35px #ff00cf88;
+}
+
+/* New Year page */
+.newyear-page {
+  padding: 22px 18px 45px;
+  text-align: center;
+}
+
+.newyear-heading {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 950px);
+  margin: 0 auto;
+  padding-top: 12px;
+}
+
+.stars {
+  color: var(--gold);
+  font-size: clamp(19px, 3vw, 28px);
+  letter-spacing: 12px;
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.script-greeting {
+  margin: 12px 0 24px;
+  color: #fff;
+  font-family: "Pacifico", cursive;
+  font-size: clamp(18px, 3.2vw, 30px);
+  text-shadow: 0 0 12px #ff65d9;
+}
+
+.newyear-heading h1 {
+  margin: 8px 0 0;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(28px, 6vw, 68px);
+  font-weight: 800;
+  letter-spacing: clamp(1px, .7vw, 7px);
+  background: linear-gradient(90deg, #ffe28a, #ff81d6, #fff, #ffe28a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px #ff9aeb77);
+}
+
+.year {
+  margin-top: 2px;
+  color: #ffe28a;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(58px, 11vw, 112px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 0 12px #ffb700, 0 0 32px #ff8c00aa;
+}
+
+.newyear-subtitle {
+  margin: 15px 0 0;
+  color: #f3e7ff;
+  font-size: clamp(13px, 2.2vw, 19px);
+  letter-spacing: .5px;
+}
+
+.celebration-icons {
+  margin-top: 16px;
+  font-size: clamp(22px, 4vw, 34px);
+}
+
+.final-button-wrap {
+  position: relative;
+  z-index: 5;
+  min-height: 36vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.final-message-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 17px 30px;
+  color: white;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(11px, 2.2vw, 16px);
+  line-height: 1.7;
+  cursor: pointer;
+  background: linear-gradient(110deg, #8d00ff, #ff21c8, #00dfff);
+  box-shadow: 0 0 18px #d500ff, 0 0 35px #00eaff77;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.final-message-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 28px #e600ff, 0 0 48px #00eaff99;
+}
+
+.bottom-wish {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  padding: 0 10px;
+  color: #ffe7f7;
+  font-family: "Pacifico", cursive;
+  font-size: clamp(14px, 2.3vw, 19px);
+}
+
+/* Floating heart animation */
+.floating-heart {
+  position: fixed;
+  bottom: -55px;
+  z-index: 3;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-stroke: 1.7px #ff86b6;
+  text-shadow: 0 0 10px #ff86b6aa, 0 0 20px #ff86b655;
+  opacity: 0;
+  animation: float-heart linear forwards;
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translate3d(0, 0, 0) scale(.8) rotate(-8deg);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  75% { opacity: .65; }
+  100% {
+    transform: translate3d(var(--drift), -115vh, 0) scale(1.2) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  from { opacity: .55; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+/* Popups */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 1, 13, .82);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.message-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(82vh, 760px);
+  overflow-y: auto;
+  padding: 32px 25px 26px;
+  border: 1px solid #ff8cde;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b0730, #3b0750 65%, #1b0c39);
+  box-shadow: 0 0 28px #ff35c777, 0 0 55px #7200ff55;
+  transform: translateY(20px) scale(.96);
+  transition: transform .35s ease;
+}
+
+.modal-overlay.visible .message-modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 9px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(255,255,255,.08);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 8px 32px 7px 0;
+  color: #ffe4a0;
+  font-size: clamp(19px, 4vw, 25px);
+  text-align: center;
+}
+
+.modal-subtitle {
+  margin: 0 0 18px;
+  color: #ffd5f0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.modal-message {
+  color: #fff8ff;
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 500;
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.modal-message.typing {
+  animation: message-glow .8s ease both;
+}
+
+@keyframes message-glow {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+.modal-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.modal-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #ff67ca);
+  box-shadow: 0 0 10px #ff67ca;
+}
+
+.modal-action {
+  display: block;
+  margin: 0 auto;
+  font-size: 11px;
+  padding: 12px 20px;
+}
+
+@media (max-width: 600px) {
+  #start-btn-container { padding-bottom: 10vh; }
+  .top-area { padding-top: 32px; }
+  .celebrate-stage { min-height: calc(100vh - 80px); }
+  .newyear-page { padding-top: 22px; }
+  .script-greeting { margin: 16px 0 24px; }
+  .final-button-wrap { min-height: 34vh; }
+  .message-modal { padding: 30px 18px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
